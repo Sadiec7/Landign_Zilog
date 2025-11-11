@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZILOG - Código que impulsa el futuro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cobalto: #0066FF;
+            --gris-tech: #2C3E50;
+            --verde-neon: #00FF88;
+            --blanco: #FFFFFF;
+            --gris-claro: #ECF0F1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--gris-tech);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--cobalto) 0%, #004CBF 100%);
+            color: var(--blanco);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 49%, rgba(0, 255, 136, 0.1) 50%, transparent 51%),
+                linear-gradient(0deg, transparent 49%, rgba(0, 255, 136, 0.1) 50%, transparent 51%);
+            background-size: 60px 60px;
+            animation: grid-move 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-nav {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--cobalto);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gris-tech);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cobalto);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Courier New', monospace;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--verde-neon);
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--verde-neon);
+            color: var(--gris-tech);
+        }
+
+        .btn-primary:hover {
+            background: #00DD77;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--blanco);
+            border: 2px solid var(--blanco);
+        }
+
+        .btn-secondary:hover {
+            background: var(--blanco);
+            color: var(--cobalto);
+        }
+
+        /* Servicios Section */
+        .servicios {
+            padding: 6rem 5%;
+            background: var(--gris-claro);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--gris-tech);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #7F8C8D;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .servicio-card {
+            background: var(--blanco);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--cobalto);
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 102, 255, 0.15);
+        }
+
+        .servicio-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .servicio-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--cobalto);
+        }
+
+        .servicio-card ul {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .servicio-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .servicio-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--verde-neon);
+            font-weight: bold;
+        }
+
+        /* Propuesta de Valor */
+        .propuesta {
+            padding: 6rem 5%;
+            background: var(--gris-tech);
+            color: var(--blanco);
+        }
+
+        .propuesta-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .propuesta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            color: var(--verde-neon);
+        }
+
+        .propuesta-list {
+            list-style: none;
+        }
+
+        .propuesta-list li {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--verde-neon);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .propuesta-list li:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .propuesta-list strong {
+            color: var(--verde-neon);
+            font-size: 1.2rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 5%;
+            background: var(--cobalto);
+            color: var(--blanco);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            color: var(--verde-neon);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--verde-neon) 0%, #00CC77 100%);
+            text-align: center;
+            color: var(--gris-tech);
+        }
+
+        .cta-final h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-final p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gris-tech);
+            color: var(--blanco);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .propuesta-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo-nav">ZILOG</div>
+        <ul class="nav-links">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#propuesta">Propuesta</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ZILOG</h1>
+            <p class="tagline">Código que impulsa el futuro.</p>
+            <p>Soluciones de ingeniería de software de alta especialización para sistemas embebidos y optimización de cadenas de suministro. Transformamos la complejidad operativa en ventaja competitiva.</p>
+            <div class="cta-buttons">
+                <a href="#contacto" class="btn btn-primary">Agenda una Consulta</a>
+                <a href="#servicios" class="btn btn-secondary">Conoce Nuestros Servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="servicios">
+        <h2 class="section-title">Expertise Dual de Alta Especialización</h2>
+        <p class="section-subtitle">Dominamos la intersección crítica entre hardware y software empresarial</p>
+        
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <div class="servicio-icon">⚡</div>
+                <h3>Sistemas Embebidos</h3>
+                <p>Desarrollo de firmware y software de bajo nivel para arquitecturas ARM/RISC-V, IoT y automatización industrial.</p>
+                <ul>
+                    <li>Firmware para microcontroladores</li>
+                    <li>Dispositivos IoT industriales</li>
+                    <li>Integración PLC/SCADA</li>
+                    <li>Controladores personalizados</li>
+                    <li>Edge computing</li>
+                </ul>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-icon">📊</div>
+                <h3>Software de Cadena de Suministro</h3>
+                <p>Sistemas empresariales a medida para optimización logística y gestión de inventarios en tiempo real.</p>
+                <ul>
+                    <li>Sistemas WMS personalizados</li>
+                    <li>ERP especializado</li>
+                    <li>Control de inventarios en tiempo real</li>
+                    <li>Trazabilidad end-to-end</li>
+                    <li>Integración con sistemas legacy</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="propuesta">
+        <div class="propuesta-content">
+            <div>
+                <h2>La Brecha que Resolvemos</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8;">La industria enfrenta una elección imposible: soluciones genéricas que no se adaptan, o consultoras costosas que no pueden moverse con agilidad.</p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 1.5rem;">ZILOG ofrece la tercera vía: ingeniería de nicho con la precisión de un especialista y la agilidad de una software factory moderna.</p>
+            </div>
+            
+            <div>
+                <ul class="propuesta-list">
+                    <li>
+                        <strong>Pericia Técnica Profunda</strong><br>
+                        Experiencia real en firmware, protocolos industriales y arquitecturas de sistemas complejos
+                    </li>
+                    <li>
+                        <strong>Agilidad Empresarial</strong><br>
+                        Ciclos de desarrollo iterativos con entregas incrementales de valor
+                    </li>
+                    <li>
+                        <strong>Partner Estratégico</strong><br>
+                        No solo construimos software, generamos ventaja competitiva operativa
+                    </li>
+                    <li>
+                        <strong>ROI Medible</strong><br>
+                        Enfoque en métricas de negocio: reducción de tiempos, optimización de recursos, eficiencia operativa
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Software a Medida</p>
+            </div>
+            <div class="stat-item">
+                <h3>2</h3>
+                <p>Verticales de Alta Especialización</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Soporte Técnico</p>
+            </div>
+            <div class="stat-item">
+                <h3>∞</h3>
+                <p>Integración Hardware-Software</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="cta-final">
+        <h2>¿Listo para transformar tu operación?</h2>
+        <p>Agenda una consulta técnica sin compromiso. Analizaremos tu caso específico y diseñaremos una propuesta de solución a medida.</p>
+        <a href="mailto:contacto@zilog.mx" class="btn btn-primary" style="background: var(--gris-tech); color: var(--verde-neon);">Contactar con ZILOG</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 ZILOG - Soluciones Lógicas Integrales S.A. de C.V. | Todos los derechos reservados</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Consultoría y Desarrollo de Software de Alta Especialización</p>
+    </footer>
+</body>
+</html>
